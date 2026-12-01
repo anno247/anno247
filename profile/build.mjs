@@ -16,10 +16,8 @@ const CONFIG = {
   user: 'iamanno247',
   display: 'Anno247', // trailing digits roll like an odometer
   branch: 'main',
-  tagline: 'Building, breaking and learning in public.',
-  about:
-    'I write code, ship small projects and pick things up as I go. ' +
-    'Open to collaboration, feedback and good ideas.',
+  tagline: '', // empty = first sentence of your GitHub bio, else the default below
+  about: '', // empty = your GitHub bio, else the default below
   // Each link becomes its own clickable row. Add yours, for example:
   //   { label: 'email', href: 'mailto:you@example.com' },
   //   { label: 'linkedin', href: 'https://linkedin.com/in/your-name' },
@@ -50,6 +48,38 @@ const monoW = (n, size = 11) => n * size * 0.62
 const clean = (s) => String(s || '').replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ').trim()
 const short = (n) => (n >= 1000 ? `${r(n / 1000, 1)}k` : String(n))
 const day = (d) => d.toISOString().slice(0, 10)
+
+const DEFAULT_TAGLINE = 'Building, breaking and learning in public.'
+const DEFAULT_ABOUT = 'I write code, ship small projects and pick things up as I go. Open to collaboration, feedback and good ideas.'
+function texts(d) {
+  const bio = clean(d.user?.bio)
+  const first = bio.split(/(?<=[.!?])\s/)[0]
+  const useFirst = !CONFIG.tagline && first && first.length <= 90
+  return {
+    tagline: CONFIG.tagline || (useFirst ? first : DEFAULT_TAGLINE),
+    about: CONFIG.about || (bio ? (useFirst ? bio.slice(first.length).trim() : bio) : DEFAULT_ABOUT),
+    location: clean(d.user?.location),
+  }
+}
+
+function streak(act, asOf) {
+  const d = new Date(asOf + 'T00:00:00Z')
+  if (!(act[day(d)] > 0)) d.setUTCDate(d.getUTCDate() - 1)
+  let n = 0
+  while (act[day(d)] > 0 && n < 91) {
+    n++
+    d.setUTCDate(d.getUTCDate() - 1)
+  }
+  return n
+}
+
+function ago(date, asOf) {
+  const n = Math.round((new Date(asOf + 'T00:00:00Z') - new Date(date + 'T00:00:00Z')) / 86400000)
+  if (n <= 0) return 'today'
+  if (n === 1) return 'yesterday'
+  if (n < 30) return `${n} days ago`
+  return `${Math.floor(n / 30)} mo ago`
+}
 
 function wrap(text, size, width, maxLines = Infinity) {
   const max = Math.max(12, Math.floor(width / (size * 0.62)))
@@ -98,6 +128,43 @@ const header = (title, right = '') =>
 // ─── data ───────────────────────────────────────────────────────────────────
 const EMPTY = { asOf: day(new Date()), empty: true, user: null, totals: null, languages: {}, work: [], activity: {}, lastPush: null }
 
+function describe(ev) {
+  const repo = (ev.repo?.name || '').replace(new RegExp(`^${USER}/`, 'i'), '')
+  const p = ev.payload || {}
+  switch (ev.type) {
+    case 'PushEvent': return `pushed to ${repo}`
+    case 'PullRequestEvent': return `${p.action === 'closed' && p.pull_request?.merged ? 'merged' : p.action} a pull request in ${repo}`
+    case 'IssuesEvent': return `${p.action} an issue in ${repo}`
+    case 'IssueCommentEvent': return `commented in ${repo}`
+    case 'PullRequestReviewEvent': return `reviewed a pull request in ${repo}`
+    case 'CreateEvent': return p.ref_type === 'repository' ? `created ${repo}` : `created ${p.ref_type} ${p.ref || ''} in ${repo}`.replace('  ', ' ')
+    case 'ReleaseEvent': return `released ${p.release?.tag_name || 'a version'} of ${repo}`
+    case 'ForkEvent': return `forked ${repo}`
+    case 'WatchEvent': return `starred ${repo}`
+    case 'PublicEvent': return `made ${repo} public`
+    default: return ''
+  }
+}
+
+async function fetchPinned(token) {
+  if (!token) return []
+  try {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { 'User-Agent': 'profile-builder', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: 'query($login:String!){user(login:$login){pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name}}}}}',
+        variables: { login: USER },
+      }),
+    })
+    if (!res.ok) return []
+    const json = await res.json()
+    return (json.data?.user?.pinnedItems?.nodes || []).map((n) => n.name).filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
 async function fetchData() {
   const headers = { 'User-Agent': 'profile-builder', Accept: 'application/vnd.github+json' }
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
@@ -116,11 +183,16 @@ async function fetchData() {
   }
 
   const activity = {}
+  const recent = []
   try {
     const counted = new Set(['PushEvent', 'PullRequestEvent', 'IssuesEvent', 'IssueCommentEvent', 'PullRequestReviewEvent', 'CreateEvent', 'ReleaseEvent'])
     for (let page = 1; page <= 3; page++) {
       const events = await get(`https://api.github.com/users/${USER}/events/public?per_page=100&page=${page}`)
       for (const ev of events) {
+        const text = describe(ev)
+        const when = ev.created_at.slice(0, 10)
+        const last = recent[recent.length - 1]
+        if (text && recent.length < 5 && !(last && last.text === text && last.date === when)) recent.push({ date: when, text })
         if (!counted.has(ev.type)) continue
         const w = ev.type === 'PushEvent' ? Math.min(Math.max(ev.payload?.size || 1, 1), 5) : 1
         const k = ev.created_at.slice(0, 10)
@@ -135,7 +207,8 @@ async function fetchData() {
   const own = repos.filter((x) => !x.fork)
   const featured = own.filter((x) => !x.archived && x.name.toLowerCase() !== USER.toLowerCase() && !CONFIG.skipRepos.includes(x.name))
   const rank = (a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at)
-  const pinned = CONFIG.pin.map((n) => featured.find((x) => x.name === n)).filter(Boolean)
+  const pinNames = CONFIG.pin.length ? CONFIG.pin : await fetchPinned(process.env.GITHUB_TOKEN)
+  const pinned = pinNames.map((n) => featured.find((x) => x.name === n)).filter(Boolean)
   const rest = featured.filter((x) => !pinned.includes(x)).sort(rank)
   const work = [...pinned, ...rest].slice(0, CONFIG.maxWork).map((x) => ({
     name: x.name,
@@ -152,11 +225,13 @@ async function fetchData() {
   return {
     asOf: day(new Date()),
     empty: false,
-    user: { followers: user.followers, repos: user.public_repos, since: (user.created_at || '').slice(0, 4) },
+    user: { followers: user.followers, repos: user.public_repos, since: (user.created_at || '').slice(0, 4), bio: user.bio || '', location: user.location || '' },
     totals: { stars: own.reduce((n, x) => n + x.stargazers_count, 0), forks: own.reduce((n, x) => n + x.forks_count, 0), repos: own.length },
     languages,
     work,
     activity,
+    recent,
+    pinned: pinned.length > 0,
     lastPush: pushes.length ? pushes[pushes.length - 1].slice(0, 10) : null,
   }
 }
@@ -186,7 +261,8 @@ function hero(theme, d) {
   const SIZE = Math.round((CW / 0.6) * 0.98)
   const BY = 180
   const LH = Math.round(SIZE * 1.15)
-  const label = `${name}. ${CONFIG.tagline}`
+  const T = texts(d)
+  const label = `${name}. ${T.tagline}`
 
   let css = ''
   let body =
@@ -232,17 +308,22 @@ function hero(theme, d) {
     })
   }
 
-  body += `<text class="m mid" x="${PAD}" y="214" font-size="14">${esc(CONFIG.tagline)}</text>`
+  body += `<text class="m mid" x="${PAD}" y="214" font-size="14">${esc(T.tagline)}</text>`
   body += `<line class="hair" x1="${PAD}" x2="${W - PAD}" y1="240.5" y2="240.5"/>`
   return { h: 252, css, body, label }
 }
 
-function about(theme) {
-  const lines = wrap(CONFIG.about, 14, W - PAD * 2)
+function about(theme, d) {
+  const T = texts(d)
+  const lines = T.about ? wrap(T.about, 14, W - PAD * 2, 6) : []
   let body = header('about')
   lines.forEach((l, i) => (body += `<text class="m" x="${PAD}" y="${80 + i * 22}" font-size="14">${esc(l)}</text>`))
-  const h = 80 + lines.length * 22 + 14
-  return { h, css: '', body, label: CONFIG.about }
+  let h = lines.length ? 80 + lines.length * 22 + 14 : 66
+  if (T.location) {
+    body += `<text class="m dim" x="${PAD}" y="${lines.length ? 80 + lines.length * 22 + 6 : 80}" font-size="12">based in ${esc(T.location)}</text>`
+    h += lines.length ? 24 : 28
+  }
+  return { h, css: '', body, label: T.about || `based in ${T.location}` }
 }
 
 function languages(theme, d) {
@@ -364,7 +445,7 @@ function activity(theme, d) {
       ['stars', d.totals.stars],
       ['forks', d.totals.forks],
       ['followers', d.user.followers],
-      ['public repos', d.user.repos],
+      ['day streak', streak(d.activity, d.asOf)],
     ]
     stats.forEach(([k, v], i) => {
       const x = 500 + (i % 2) * 190
@@ -382,6 +463,24 @@ function activity(theme, d) {
   const h = ly + 46
   const bits = d.totals && d.user ? `${d.totals.stars} stars, ${d.totals.forks} forks, ${d.user.followers} followers.` : ''
   return { h, css, body, label: `${total} public events in the last 13 weeks. ${bits}`.trim() }
+}
+
+function recentCard(theme, d) {
+  const items = d.recent
+  const fade = [1, 0.8, 0.64, 0.52, 0.42]
+  let body = header('latest', 'public activity')
+  items.forEach((it, i) => {
+    const y = 82 + i * 26
+    const text = it.text.length > 78 ? it.text.slice(0, 77) + '…' : it.text
+    body +=
+      `<text class="m sig" x="${PAD}" y="${y}" font-size="13">&gt;</text>` +
+      `<text class="m dim" x="${PAD + 22}" y="${y}" font-size="13">${esc(ago(it.date, d.asOf))}</text>` +
+      `<text class="m" x="190" y="${y}" font-size="13" fill-opacity="${fade[i]}">${esc(text)}</text>`
+  })
+  const y = 82 + items.length * 26
+  body += `<text class="m sig" x="${PAD}" y="${y}" font-size="13">&gt;</text><rect class="cur sigf" x="${PAD + 22}" y="${y - 12}" width="8" height="15"/>`
+  const css = `.sigf{fill:${THEMES[theme].sig}}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:blink 1.1s steps(1) infinite}`
+  return { h: y + 28, css, body, label: 'Latest public activity: ' + items.map((it) => `${ago(it.date, d.asOf)} ${it.text}`).join('; ') }
 }
 
 function linkRow(l) {
@@ -414,15 +513,17 @@ async function main() {
 
   const sections = [
     { name: 'hero', href: `https://github.com/${USER}`, build: (t) => hero(t, d) },
-    { name: 'about', href: `https://github.com/${USER}`, build: about },
     { name: 'languages', href: `https://github.com/${USER}?tab=repositories`, build: (t) => languages(t, d) },
-    { name: 'work', href: `https://github.com/${USER}?tab=repositories`, build: head('selected work', 'starred first, then most recent') },
+    { name: 'work', href: `https://github.com/${USER}?tab=repositories`, build: head('selected work', d.pinned ? 'your pinned repos, then top starred' : 'starred first, then most recent') },
   ]
+  const T0 = texts(d)
+  if (T0.about || T0.location) sections.splice(1, 0, { name: 'about', href: `https://github.com/${USER}`, build: (t) => about(t, d) })
   if (d.work.length) {
     d.work.forEach((p, i) => sections.push({ name: `work-${i + 1}`, href: p.url, build: (t) => workRow(t, p, i, d.work.length), compact: true }))
   } else {
     sections.push({ name: 'work-1', href: `https://github.com/${USER}?tab=repositories`, build: workEmpty(), compact: true })
   }
+  if (d.recent && d.recent.length) sections.push({ name: 'recent', href: `https://github.com/${USER}?tab=overview`, build: (t) => recentCard(t, d) })
   sections.push({ name: 'activity', href: `https://github.com/${USER}`, build: (t) => activity(t, d) })
   if (CONFIG.links.length) {
     sections.push({ name: 'links', href: CONFIG.links[0].href, build: head('links') })

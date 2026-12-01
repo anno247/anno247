@@ -1,0 +1,58 @@
+{
+  "asOf": "2026-12-01",
+  "empty": false,
+  "user": {
+    "followers": 0,
+    "repos": 13,
+    "since": "2026"
+  },
+  "totals": {
+    "stars": 0,
+    "forks": 0,
+    "repos": 11
+  },
+  "languages": {
+    "JavaScript": 1,
+    "Shell": 5,
+    "Lua": 1,
+    "HTML": 1,
+    "Python": 1
+  },
+  "work": [
+    {
+      "name": "NixOS",
+      "description": "",
+      "language": "Lua",
+      "stars": 0,
+      "url": "https://github.com/iamanno247/NixOS"
+    },
+    {
+      "name": "Go-Advanced",
+      "description": "",
+      "language": "Shell",
+      "stars": 0,
+      "url": "https://github.com/iamanno247/Go-Advanced"
+    },
+    {
+      "name": "rigxClone",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/iamanno247/rigxClone"
+    },
+    {
+      "name": "onmiRoute-claude-setup",
+      "description": "",
+      "language": "",
+      "stars": 0,
+      "url": "https://github.com/iamanno247/onmiRoute-claude-setup"
+    }
+  ],
+  "activity": {
+    "2026-11-17": 1,
+    "2026-11-13": 1,
+    "2026-11-11": 1,
+    "2026-11-08": 3
+  },
+  "lastPush": "2026-12-01"
+}

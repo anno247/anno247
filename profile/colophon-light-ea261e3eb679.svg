@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 84" width="880" height="84" role="img" aria-label="Repositories appear after the first refresh.">
-<title>Repositories appear after the first refresh.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 44" width="880" height="44" role="img" aria-label="built by profile/build.mjs, refreshed daily">
+<title>built by profile/build.mjs, refreshed daily</title>
 <style>
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;fill:#14161f}
 .b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#14161f}
@@ -9,5 +9,5 @@
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<text class="b" x="32" y="34" font-size="20">Nothing here yet</text><text class="m mid" x="32" y="58" font-size="12">Your repositories show up here after the first refresh.</text><line class="hair" x1="32" x2="848" y1="83.5" y2="83.5"/>
+<text class="m dim" x="32" y="26">built by profile/build.mjs, refreshed daily</text><text class="m dim" x="848" y="26" text-anchor="end">last push 2026-12-01</text>
 </svg>

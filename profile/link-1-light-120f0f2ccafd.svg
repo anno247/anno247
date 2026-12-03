@@ -9,5 +9,5 @@
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}.nudge{animation:nudge 3.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<text class="b" x="32" y="34" font-size="20">repositories</text><text class="m dim" x="818" y="34" font-size="12" text-anchor="end">github.com/iamanno247?tab=repositories</text><g class="nudge"><path class="ar" d="M832,28L840,20M834.4,20H840V25.6"/></g><line class="hair" x1="32" x2="848" y1="51.5" y2="51.5"/>
+<text class="b" x="32" y="34" font-size="20">repositories</text><text class="m dim" x="818" y="34" font-size="12" text-anchor="end">github.com/anno247?tab=repositories</text><g class="nudge"><path class="ar" d="M832,28L840,20M834.4,20H840V25.6"/></g><line class="hair" x1="32" x2="848" y1="51.5" y2="51.5"/>
 </svg>

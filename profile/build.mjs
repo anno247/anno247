@@ -31,7 +31,7 @@ const CONFIG = {
 const USER = CONFIG.user
 const ROOT = process.env.ROOT_DIR || join(dirname(fileURLToPath(import.meta.url)), '..')
 const PDIR = join(ROOT, 'profile')
-const RAW = `https://raw.githubusercontent.com/${USER}/${USER}/${CONFIG.branch}/profile/`
+const RAW = process.env.RAW_BASE || `https://raw.githubusercontent.com/${USER}/${USER}/${CONFIG.branch}/profile/`
 const W = 880
 const PAD = 32
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -102,9 +102,9 @@ function wrap(text, size, width, maxLines = Infinity) {
 const arrow = (x, y, s = 8) =>
   `<path class="ar" d="M${x},${y + s}L${x + s},${y}M${x + s * 0.3},${y}H${x + s}V${y + s * 0.7}"/>`
 
-function svg(theme, h, css, body, label) {
+function svg(theme, h, css, body, label, w = W) {
   const t = THEMES[theme]
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${esc(label)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <style>
 .m{font-family:${MONO};font-size:11px;fill:${t.fg}}
@@ -295,6 +295,12 @@ function hero(theme, d) {
       `.roll${col}{animation:roll${col} 11s linear infinite;animation-delay:${r(-col * 0.45)}s}`
   })
 
+  if (d.lastPush) {
+    const st = ago(d.lastPush, d.asOf)
+    body += `<circle class="pulse" cx="${W - PAD - monoW(`last push ${st}`.length) - 12}" cy="26" r="3.5"/><text class="m dim" x="${W - PAD}" y="30" text-anchor="end">last push ${esc(st)}</text>`
+    css += `.pulse{fill:${THEMES[theme].sig};animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}`
+  }
+
   if (d.user) {
     const rows = [
       ['followers', short(d.user.followers)],
@@ -329,7 +335,7 @@ function about(theme, d) {
 function languages(theme, d) {
   const entries = Object.entries(d.languages).sort((a, b) => b[1] - a[1])
   const total = entries.reduce((n, [, c]) => n + c, 0)
-  let body = header('languages', total ? `across ${total} public ${total === 1 ? 'repo' : 'repos'}` : '')
+  let body = header('languages', total ? `across ${total} original ${total === 1 ? 'repo' : 'repos'}` : '')
   if (!total) {
     body += `<text class="m dim" x="${PAD}" y="80" font-size="13">Languages appear here after the first refresh.</text>`
     return { h: 108, css: '', body, label: 'Languages appear after the first refresh.' }
@@ -386,6 +392,32 @@ function workRow(theme, p, i, count) {
   body += `<line class="hair" x1="${PAD}" x2="${W - PAD}" y1="${h - 0.5}" y2="${h - 0.5}"/>`
   const css = '@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}.nudge{animation:nudge 3.4s ease-in-out infinite}'
   return { h, css, body, label: `${p.name}${p.description ? ': ' + p.description : ''}` }
+}
+
+
+// 2-column project cards: fixed height so a row always lines up
+const CARD_W = 404 // inner card; the SVG is 440 wide so card edges line up with the 32px text inset of the other cards
+const CARD_H = 156
+function projectCard(theme, p, i) {
+  const w = CARD_W
+  const t = THEMES[theme]
+  const name = p.name.length > 30 ? p.name.slice(0, 29) + '…' : p.name
+  const desc = p.description ? wrap(p.description, 12, w - 48, 3) : []
+  let body = `<rect class="box" x="0.5" y="0.5" width="${w - 1}" height="${CARD_H - 9}" rx="10"/>`
+  body += `<text class="b" x="24" y="42" font-size="18">${esc(name)}</text>`
+  body += `<g class="nudge" style="animation-delay:${r(-i * 0.7)}s">${arrow(w - 40, 26)}</g>`
+  if (desc.length) desc.forEach((l, k) => (body += `<text class="m mid" x="24" y="${68 + k * 17}" font-size="12">${esc(l)}</text>`))
+  else body += `<text class="m dim" x="24" y="68" font-size="12">No description yet.</text>`
+  const by = CARD_H - 34
+  body += `<line class="hair" x1="24" x2="${w - 24}" y1="${by - 18}" y2="${by - 18}"/>`
+  if (p.language) body += `<circle class="sigf" cx="29" cy="${by - 4}" r="4"/><text class="m" x="40" y="${by}" font-size="12">${esc(p.language)}</text>`
+  else body += `<text class="m dim" x="24" y="${by}" font-size="12">no language detected</text>`
+  if (p.stars) body += `<text class="m dim" x="${w - 24}" y="${by}" font-size="12" text-anchor="end">★ ${short(p.stars)}</text>`
+  const css =
+    `.box{fill:none;stroke:${t.line};stroke-width:1}.sigf{fill:${t.sig}}` +
+    '@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}.nudge{animation:nudge 3.4s ease-in-out infinite}'
+  body = `<g transform="translate(${i % 2 === 0 ? PAD : 4},0)">${body}</g>`
+  return { h: CARD_H, w: 440, css, body, label: `${p.name}${p.description ? ': ' + p.description : ''}` }
 }
 
 function workEmpty() {
@@ -519,7 +551,7 @@ async function main() {
   const T0 = texts(d)
   if (T0.about || T0.location) sections.splice(1, 0, { name: 'about', href: `https://github.com/${USER}`, build: (t) => about(t, d) })
   if (d.work.length) {
-    d.work.forEach((p, i) => sections.push({ name: `work-${i + 1}`, href: p.url, build: (t) => workRow(t, p, i, d.work.length), compact: true }))
+    d.work.forEach((p, i) => sections.push({ name: `work-${i + 1}`, href: p.url, build: (t) => projectCard(t, p, i), grid: true }))
   } else {
     sections.push({ name: 'work-1', href: `https://github.com/${USER}?tab=repositories`, build: workEmpty(), compact: true })
   }
@@ -535,8 +567,8 @@ async function main() {
   const alts = {}
   for (const sec of sections) {
     for (const theme of ['dark', 'light']) {
-      const { h, css, body, label } = sec.build(theme)
-      const text = svg(theme, h, css, body, label)
+      const { h, css, body, label, w } = sec.build(theme)
+      const text = svg(theme, h, css, body, label, w)
       const hash = createHash('sha1').update(text).digest('hex').slice(0, 12)
       const file = `${sec.name}-${theme}-${hash}.svg`
       writeFileSync(join(PDIR, file), text)
@@ -553,14 +585,16 @@ async function main() {
   const pic = (sec) =>
     `<a href="${esc(sec.href)}"><picture>` +
     `<source media="(prefers-color-scheme: dark)" srcset="${RAW}${files[`${sec.name}-dark`]}">` +
-    `<img src="${RAW}${files[`${sec.name}-light`]}" width="100%" alt="${esc(alts[sec.name])}">` +
+    `<img src="${RAW}${files[`${sec.name}-light`]}" width="${sec.grid ? '49.4%' : '100%'}" alt="${esc(alts[sec.name])}">` +
     `</picture></a>`
 
   // compact rows sit directly under each other; other cards get a blank line between them
   let out = '<!-- Generated by profile/build.mjs. Edit CONFIG there, then rebuild. -->\n'
   sections.forEach((sec, i) => {
     const prev = sections[i - 1]
-    out += prev && sec.compact && (prev.compact || prev.name === 'work' || prev.name === 'links') ? '\n' : '\n\n'
+    // grid cards share one paragraph (inline images wrap two per row); compact rows stack tightly
+    if (sec.grid && prev && prev.grid) out += '\n'
+    else out += prev && sec.compact && (prev.compact || prev.name === 'links') ? '\n' : '\n\n'
     out += pic(sec)
   })
   writeFileSync(join(ROOT, 'README.md'), out.replace(/^\n+/, '\n') + '\n')

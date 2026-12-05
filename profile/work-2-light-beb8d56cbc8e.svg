@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156" width="440" height="156" role="img" aria-label="rigxClone">
-<title>rigxClone</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156" width="440" height="156" role="img" aria-label="NixOS">
+<title>NixOS</title>
 <style>
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;fill:#14161f}
 .b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#14161f}
@@ -9,5 +9,5 @@
 .box{fill:none;stroke:rgba(20,22,31,.16);stroke-width:1}.sigf{fill:#3a46d8}@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}.nudge{animation:nudge 3.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<g transform="translate(32,0)"><rect class="box" x="0.5" y="0.5" width="403" height="147" rx="10"/><text class="b" x="24" y="42" font-size="18">rigxClone</text><g class="nudge" style="animation-delay:-1.4s"><path class="ar" d="M364,34L372,26M366.4,26H372V31.6"/></g><text class="m dim" x="24" y="68" font-size="12">No description yet.</text><line class="hair" x1="24" x2="380" y1="104" y2="104"/><circle class="sigf" cx="29" cy="118" r="4"/><text class="m" x="40" y="122" font-size="12">HTML</text></g>
+<g transform="translate(4,0)"><rect class="box" x="0.5" y="0.5" width="403" height="147" rx="10"/><text class="b" x="24" y="42" font-size="18">NixOS</text><g class="nudge" style="animation-delay:-0.7s"><path class="ar" d="M364,34L372,26M366.4,26H372V31.6"/></g><text class="m dim" x="24" y="68" font-size="12">No description yet.</text><line class="hair" x1="24" x2="380" y1="104" y2="104"/><circle class="sigf" cx="29" cy="118" r="4"/><text class="m" x="40" y="122" font-size="12">Nix</text></g>
 </svg>

@@ -9,5 +9,5 @@
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<text class="m dim" x="32" y="26">built by profile/build.mjs, refreshed daily</text><text class="m dim" x="848" y="26" text-anchor="end">last push 2026-12-08</text>
+<text class="m dim" x="32" y="26">built by profile/build.mjs, refreshed daily</text><text class="m dim" x="848" y="26" text-anchor="end">last push 2026-12-09</text>
 </svg>

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "empty": false,
   "user": {
     "followers": 0,
@@ -22,18 +22,18 @@
   },
   "work": [
     {
-      "name": "Exercism",
-      "description": "",
-      "language": "Python",
-      "stars": 0,
-      "url": "https://github.com/anno247/Exercism"
-    },
-    {
       "name": "NixOS",
       "description": "",
       "language": "Nix",
       "stars": 0,
       "url": "https://github.com/anno247/NixOS"
+    },
+    {
+      "name": "Exercism",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/anno247/Exercism"
     },
     {
       "name": "Go-Advanced",
@@ -81,5 +81,5 @@
     }
   ],
   "pinned": false,
-  "lastPush": "2026-12-12"
+  "lastPush": "2026-12-14"
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 142" width="880" height="142" role="img" aria-label="Languages: Shell 50%, Python 20%, Nix 10%, JavaScript 10%, HTML 10%">
+<title>Languages: Shell 50%, Python 20%, Nix 10%, JavaScript 10%, HTML 10%</title>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:11px;fill:#14161f}
+.b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#14161f}
+.dim{fill-opacity:.5}.mid{fill-opacity:.72}.sig{fill:#3a46d8}
+.hair{stroke:rgba(20,22,31,.16);stroke-width:1}
+.ar{fill:none;stroke:#3a46d8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sigf{fill:#3a46d8}.fgf{fill:#14161f}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text class="m" x="32" y="30">languages</text><text class="m dim" x="848" y="30" text-anchor="end">across 10 original repos</text><line class="hair" x1="32" x2="848" y1="44.5" y2="44.5"/><rect class="sigf" x="32" y="68" width="402" height="12" rx="2"/><rect class="fgf" x="437" y="68" width="160.8" height="12" rx="2" fill-opacity="0.7"/><rect class="fgf" x="600.8" y="68" width="80.4" height="12" rx="2" fill-opacity="0.52"/><rect class="fgf" x="684.2" y="68" width="80.4" height="12" rx="2" fill-opacity="0.4"/><rect class="fgf" x="767.6" y="68" width="80.4" height="12" rx="2" fill-opacity="0.3"/><rect class="sigf" x="32" y="103" width="9" height="9" rx="1.5"/><text class="m" x="49" y="112" font-size="12">Shell 50%</text><rect class="fgf" x="128.96" y="103" width="9" height="9" rx="1.5" fill-opacity="0.7"/><text class="m" x="145.96" y="112" font-size="12">Python 20%</text><rect class="fgf" x="233.36" y="103" width="9" height="9" rx="1.5" fill-opacity="0.52"/><text class="m" x="250.36" y="112" font-size="12">Nix 10%</text><rect class="fgf" x="315.44" y="103" width="9" height="9" rx="1.5" fill-opacity="0.4"/><text class="m" x="332.44" y="112" font-size="12">JavaScript 10%</text><rect class="fgf" x="449.6" y="103" width="9" height="9" rx="1.5" fill-opacity="0.3"/><text class="m" x="466.6" y="112" font-size="12">HTML 10%</text>
+</svg>

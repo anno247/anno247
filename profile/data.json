@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "empty": false,
   "user": {
     "followers": 0,
@@ -14,7 +14,7 @@
     "repos": 12
   },
   "languages": {
-    "Lua": 1,
+    "Nix": 1,
     "Python": 2,
     "JavaScript": 1,
     "Shell": 5,
@@ -24,7 +24,7 @@
     {
       "name": "NixOS",
       "description": "",
-      "language": "Lua",
+      "language": "Nix",
       "stars": 0,
       "url": "https://github.com/anno247/NixOS"
     },
@@ -81,5 +81,5 @@
     }
   ],
   "pinned": false,
-  "lastPush": "2026-12-25"
+  "lastPush": "2026-12-27"
 }

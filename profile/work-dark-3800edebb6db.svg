@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 44" width="880" height="44" role="img" aria-label="ls -t ~/projects">
+<title>ls -t ~/projects</title>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:12px;fill:#dbe4f0}
+.b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#dbe4f0}
+.dim{fill-opacity:.55}.mid{fill-opacity:.82}
+.a1{fill:#5eead4}.a2{fill:#a78bfa}.a3{fill:#f472b6}
+.hair{stroke:rgba(219,228,240,.10);stroke-width:1}
+.ar{fill:none;stroke:#5eead4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text class="m" x="32" y="30" font-size="14"><tspan class="a1">$</tspan> ls -t ~/projects</text><text class="m dim" x="848" y="30" font-size="12" text-anchor="end">starred first, then most recent</text>
+</svg>

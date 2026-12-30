@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 158" width="880" height="158" role="img" aria-label="I write code, ship small projects and pick things up as I go. Open to collaboration, feedback and good ideas.">
+<title>I write code, ship small projects and pick things up as I go. Open to collaboration, feedback and good ideas.</title>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#0d9488"/><stop offset=".55" stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:12px;fill:#0f172a}
+.b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#0f172a}
+.dim{fill-opacity:.55}.mid{fill-opacity:.82}
+.a1{fill:#0d9488}.a2{fill:#6d28d9}.a3{fill:#db2777}
+.hair{stroke:rgba(15,23,42,.10);stroke-width:1}
+.ar{fill:none;stroke:#0d9488;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="879" height="157" rx="12" fill="#ffffff"/><rect x="0.5" y="0.5" width="879" height="157" rx="12" fill="none" stroke="url(#g)" stroke-opacity=".42"/><line class="hair" x1="1" x2="879" y1="36.5" y2="36.5"/><circle cx="20" cy="18.5" r="4.5" fill="#db2777" fill-opacity=".9"/><circle cx="36" cy="18.5" r="4.5" fill="#d97706" fill-opacity=".9"/><circle cx="52" cy="18.5" r="4.5" fill="#0d9488" fill-opacity=".9"/><text class="m dim" x="78" y="22.5">~/about.md</text><text class="m" x="32" y="70" font-size="13"><tspan class="a1">$</tspan> cat about.md</text><text class="m mid" x="32" y="100" font-size="14">I write code, ship small projects and pick things up as I go. Open to collaboration, feedback</text><text class="m mid" x="32" y="122" font-size="14">and good ideas.</text>
+</svg>

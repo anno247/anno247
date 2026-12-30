@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 56" width="880" height="56" role="img" aria-label="repositories">
+<title>repositories</title>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:12px;fill:#dbe4f0}
+.b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-weight:800;fill:#dbe4f0}
+.dim{fill-opacity:.55}.mid{fill-opacity:.82}
+.a1{fill:#5eead4}.a2{fill:#a78bfa}.a3{fill:#f472b6}
+.hair{stroke:rgba(219,228,240,.10);stroke-width:1}
+.ar{fill:none;stroke:#5eead4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}.nudge{animation:nudge 3.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="879" height="55" rx="12" fill="#0e141d"/><rect x="0.5" y="0.5" width="879" height="55" rx="12" fill="none" stroke="url(#g)" stroke-opacity=".42"/><text class="m a1" x="32" y="34" font-size="16">→</text><text class="b" x="60" y="34" font-size="17">repositories</text><text class="m dim" x="818" y="33" font-size="12" text-anchor="end">github.com/anno247?tab=repositories</text><g class="nudge"><path class="ar" d="M832,28L840,20M834.4,20H840V25.6"/></g>
+</svg>

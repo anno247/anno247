@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "empty": false,
   "user": {
     "followers": 0,
-    "repos": 13,
+    "repos": 14,
     "since": "2026",
     "bio": "",
     "location": ""
@@ -11,16 +11,23 @@
   "totals": {
     "stars": 0,
     "forks": 0,
-    "repos": 12
+    "repos": 13
   },
   "languages": {
+    "Shell": 6,
     "Nix": 1,
     "Python": 2,
     "JavaScript": 1,
-    "Shell": 5,
     "HTML": 1
   },
   "work": [
+    {
+      "name": "C-Fundamentals",
+      "description": "",
+      "language": "Shell",
+      "stars": 0,
+      "url": "https://github.com/anno247/C-Fundamentals"
+    },
     {
       "name": "NixOS",
       "description": "",
@@ -41,13 +48,6 @@
       "language": "Shell",
       "stars": 0,
       "url": "https://github.com/anno247/Go-Advanced"
-    },
-    {
-      "name": "rigxClone",
-      "description": "",
-      "language": "HTML",
-      "stars": 0,
-      "url": "https://github.com/anno247/rigxClone"
     }
   ],
   "activity": {
@@ -82,5 +82,5 @@
     }
   ],
   "pinned": false,
-  "lastPush": "2026-12-30"
+  "lastPush": "2026-12-31"
 }

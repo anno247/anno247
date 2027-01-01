@@ -63,10 +63,6 @@
   },
   "recent": [
     {
-      "date": "2026-12-30",
-      "text": "pushed to anno247"
-    },
-    {
       "date": "2027-01-01",
       "text": "pushed to C-Fundamentals"
     },
@@ -77,6 +73,10 @@
     {
       "date": "2026-12-31",
       "text": "created branch main in C-Fundamentals"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "pushed to anno247"
     },
     {
       "date": "2026-12-28",

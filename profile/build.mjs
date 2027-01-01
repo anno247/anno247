@@ -180,7 +180,7 @@ async function fetchData() {
   }
 
   const activity = {}
-  const recent = []
+  const feed = []
   try {
     const counted = new Set(['PushEvent', 'PullRequestEvent', 'IssuesEvent', 'IssueCommentEvent', 'PullRequestReviewEvent', 'CreateEvent', 'ReleaseEvent'])
     for (let page = 1; page <= 3; page++) {
@@ -188,8 +188,7 @@ async function fetchData() {
       for (const ev of events) {
         const text = describe(ev)
         const when = ev.created_at.slice(0, 10)
-        const last = recent[recent.length - 1]
-        if (text && recent.length < 5 && !(last && last.text === text && last.date === when)) recent.push({ date: when, text })
+        if (text) feed.push({ ts: ev.created_at, date: when, text })
         if (!counted.has(ev.type)) continue
         const w = ev.type === 'PushEvent' ? Math.min(Math.max(ev.payload?.size || 1, 1), 5) : 1
         const k = ev.created_at.slice(0, 10)
@@ -199,6 +198,13 @@ async function fetchData() {
     }
   } catch {
     // activity is optional
+  }
+  // newest first by real timestamp (the API does not guarantee order), one line per repeated action per day, five max
+  const recent = []
+  for (const e of feed.sort((a, b) => (a.ts < b.ts ? 1 : a.ts > b.ts ? -1 : 0))) {
+    if (recent.length >= 5) break
+    if (recent.some((x) => x.text === e.text && x.date === e.date)) continue
+    recent.push({ date: e.date, text: e.text })
   }
 
   const own = repos.filter((x) => !x.fork)
